@@ -1,0 +1,18 @@
+name: cvefeed
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 6 * * 1' # weekly: new advisories reach an unchanged lockfile too
+permissions:
+  contents: read
+jobs:
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: d0gra/cvefeed-client@v0
+        with:
+          api-key: ${{ secrets.key }}
+          fail-on: exploit
