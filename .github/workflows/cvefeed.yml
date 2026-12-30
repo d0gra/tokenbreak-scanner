@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: d0gra/cvefeed-client@v0
+      - uses: d0gra/exploitrank-client@v0
         with:
           api-key: ${{ secrets.key }}
           fail-on: exploit
