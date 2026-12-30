@@ -12,6 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # pyproject.toml only has version ranges. Resolve them to the versions an
+      # install today would get; the file is not committed.
+      - run: pipx run uv pip compile pyproject.toml --no-annotate --no-header -o requirements.txt
       - uses: d0gra/exploitrank-client@v0
         with:
           api-key: ${{ secrets.key }}
